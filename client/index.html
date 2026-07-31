@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure Authentication System - Login, Signup, and Password Recovery">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  
+  <title>Auth System | Secure Authentication</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/toast.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .landing-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spacing-lg);
+      text-align: center;
+    }
+
+    .landing-header {
+      margin-bottom: var(--spacing-2xl);
+      animation: slideUp 0.8s ease-out;
+    }
+
+    .landing-logo {
+      font-size: 3.5rem;
+      margin-bottom: var(--spacing-lg);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .landing-title {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: var(--spacing-md);
+      background: linear-gradient(135deg, var(--text), var(--text-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .landing-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-2xl);
+      max-width: 600px;
+    }
+
+    .landing-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-2xl);
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-lg);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      animation: slideUp 0.8s ease-out backwards;
+    }
+
+    .feature-card:nth-child(1) { animation-delay: 100ms; }
+    .feature-card:nth-child(2) { animation-delay: 200ms; }
+    .feature-card:nth-child(3) { animation-delay: 300ms; }
+
+    .feature-card:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .feature-name {
+      font-weight: 600;
+      margin-bottom: var(--spacing-sm);
+      color: var(--text);
+    }
+
+    .feature-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .landing-buttons {
+      display: flex;
+      gap: var(--spacing-lg);
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: slideUp 1s ease-out;
+    }
+
+    @media (max-width: 575px) {
+      .landing-title {
+        font-size: 2rem;
+      }
+
+      .landing-subtitle {
+        font-size: 1rem;
+      }
+
+      .landing-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .landing-buttons .btn {
+        width: 100%;
+      }
+
+      .landing-features {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Main Container -->
+  <div class="landing-container">
+    <!-- Header -->
+    <div class="landing-header">
+      <div class="landing-logo">🔐</div>
+      <h1 class="landing-title">Secure Auth System</h1>
+      <p class="landing-subtitle">Professional authentication with JWT, password recovery, and modern UI</p>
+    </div>
+
+    <!-- Features -->
+    <div class="landing-features">
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-name">Secure Login</div>
+        <p class="feature-desc">JWT-based authentication with secure token storage</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <div class="feature-name">Easy Signup</div>
+        <p class="feature-desc">Create account with strong password validation</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔑</div>
+        <div class="feature-name">Password Recovery</div>
+        <p class="feature-desc">Forgot password flow with secure reset tokens</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🌙</div>
+        <div class="feature-name">Dark/Light Mode</div>
+        <p class="feature-desc">Automatic theme detection and manual toggle</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <div class="feature-name">Responsive</div>
+        <p class="feature-desc">Perfect on mobile, tablet, and desktop devices</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">✨</div>
+        <div class="feature-name">Modern Design</div>
+        <p class="feature-desc">Glassmorphism UI with smooth animations</p>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="landing-buttons">
+      <a href="login.html" class="btn btn-primary btn-lg">Login</a>
+      <a href="signup.html" class="btn btn-secondary btn-lg">Sign Up</a>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/validation.js"></script>
+</body>
+</html>

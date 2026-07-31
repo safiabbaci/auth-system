@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard - Secure Auth System">
+  <meta name="theme-color" content="#0F172A">
+  
+  <title>Dashboard | Auth System</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/toast.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- Dashboard Container -->
+  <div class="dashboard-container">
+    <!-- Navbar -->
+    <nav class="dashboard-navbar">
+      <div class="container navbar-content">
+        <a href="index.html" class="navbar-brand">
+          <span class="navbar-brand-icon">🔐</span>
+          <span>Auth System</span>
+        </a>
+
+        <div class="navbar-title">Dashboard</div>
+
+        <div class="navbar-actions">
+          <button id="themeToggle" class="btn btn-secondary" title="Toggle theme">🌙</button>
+          <button id="logoutBtn" class="btn btn-danger">Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <div class="container">
+        <!-- Header -->
+        <div class="dashboard-header">
+          <h1 class="dashboard-greeting">Welcome 👋</h1>
+          <p class="dashboard-subtitle">Manage your account and profile settings</p>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="profile-section">
+          <!-- Profile Card -->
+          <div class="profile-card">
+            <!-- Profile Header -->
+            <div class="profile-header">
+              <div class="profile-avatar">U</div>
+              <div class="profile-info">
+                <h2 data-profile="name">Loading...</h2>
+                <p data-profile="email" style="margin-bottom: 0.5rem;">Loading...</p>
+                <div class="status-badge inactive">
+                  ● Offline
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile Details Grid -->
+            <div class="profile-details">
+              <!-- Name -->
+              <div class="profile-item">
+                <div class="profile-item-label">Account Email</div>
+                <div class="profile-item-value" data-profile="email" data-copy style="cursor: pointer;">
+                  Loading...
+                </div>
+              </div>
+
+              <!-- User ID -->
+              <div class="profile-item">
+                <div class="profile-item-label">User ID</div>
+                <div class="profile-item-value" data-profile="userId" data-copy style="cursor: pointer;">
+                  Loading...
+                </div>
+              </div>
+
+              <!-- Account Created -->
+              <div class="profile-item">
+                <div class="profile-item-label">Member Since</div>
+                <div class="profile-item-value" data-profile="createdAt">
+                  Loading...
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="actions-section">
+              <button id="testProtectedBtn" class="btn btn-primary action-btn">
+                Test Protected Endpoint
+              </button>
+              <button id="editProfileBtn" class="btn btn-secondary action-btn">
+                Edit Profile
+              </button>
+              <button id="changePasswordBtn" class="btn btn-secondary action-btn">
+                Change Password
+              </button>
+            </div>
+          </div>
+
+          <!-- Security Info Card -->
+          <div class="profile-card" style="margin-top: 2rem;">
+            <h3 style="margin-bottom: 1rem;">🔒 Security Status</h3>
+
+            <div class="profile-details">
+              <div class="profile-item">
+                <div class="profile-item-label">Authentication</div>
+                <div class="flex gap-md" style="align-items: center;">
+                  <span style="color: var(--success);">✓ Secure</span>
+                  <span class="badge badge-success">JWT Protected</span>
+                </div>
+              </div>
+
+              <div class="profile-item">
+                <div class="profile-item-label">Token Status</div>
+                <div class="flex gap-md" style="align-items: center;">
+                  <span style="color: var(--success);">✓ Valid</span>
+                  <span class="badge badge-success">Active</span>
+                </div>
+              </div>
+
+              <div class="profile-item">
+                <div class="profile-item-label">Endpoint Protection</div>
+                <div class="flex gap-md" style="align-items: center;">
+                  <span style="color: var(--success);">✓ Enabled</span>
+                  <span class="badge badge-success">RLS Active</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 1rem; padding: 1rem; background: rgba(34, 197, 94, 0.1); border-radius: var(--radius-lg); border-left: 3px solid var(--success);">
+              <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">
+                <strong style="color: var(--success);">✓ You are successfully authenticated!</strong> Your JWT token is valid and you have access to protected endpoints.
+              </p>
+            </div>
+          </div>
+
+          <!-- Account Info Card -->
+          <div class="profile-card" style="margin-top: 2rem;">
+            <h3 style="margin-bottom: 1rem;">📊 Account Overview</h3>
+
+            <div class="stats-section">
+              <div class="stat-card">
+                <div class="stat-label">Account Status</div>
+                <div class="stat-value" style="font-size: 1.5rem;">✓</div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-label">Last Login</div>
+                <div class="stat-value" style="font-size: 1rem;">Today</div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-label">API Access</div>
+                <div class="stat-value" style="font-size: 1.5rem;">✓</div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-label">Theme</div>
+                <div class="stat-value" style="font-size: 1.5rem;">🌙</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Features Card -->
+          <div class="profile-card" style="margin-top: 2rem;">
+            <h3 style="margin-bottom: 1rem;">✨ Available Features</h3>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+              <div style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: var(--radius-lg);">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔐</div>
+                <div style="font-weight: 600; margin-bottom: 0.25rem;">Secure Login</div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary);">JWT Based</div>
+              </div>
+
+              <div style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: var(--radius-lg);">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📝</div>
+                <div style="font-weight: 600; margin-bottom: 0.25rem;">Easy Signup</div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary);">Validated</div>
+              </div>
+
+              <div style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: var(--radius-lg);">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔑</div>
+                <div style="font-weight: 600; margin-bottom: 0.25rem;">Password Reset</div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary);">Email Link</div>
+              </div>
+
+              <div style="text-align: center; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: var(--radius-lg);">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌙</div>
+                <div style="font-weight: 600; margin-bottom: 0.25rem;">Dark Mode</div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary);">Auto Detect</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Info -->
+          <div style="text-align: center; margin-top: 3rem; padding: 2rem; color: var(--text-secondary);">
+            <p style="margin: 0;">
+              🎉 Welcome to your dashboard! Your authentication is secure and working perfectly.
+            </p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+              Built with HTML, CSS, JavaScript &amp; Modern UI Design
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
